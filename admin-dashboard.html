@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AstroVedi</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">✨</span>
+                <h2>AstroVedi</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#inquiries" class="nav-item" data-section="inquiries">
+                    <span class="nav-icon">📧</span>
+                    Inquiries
+                </a>
+                <a href="#reviews" class="nav-item" data-section="reviews">
+                    <span class="nav-icon">⭐</span>
+                    Reviews
+                </a>
+                <a href="#services" class="nav-item" data-section="services">
+                    <span class="nav-icon">⭐</span>
+                    Services
+                </a>
+                <a href="#content" class="nav-item" data-section="content">
+                    <span class="nav-icon">📝</span>
+                    Edit Content
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span class="user-name">Admin</span>
+                    <span class="user-avatar">👤</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📧</div>
+                        <div class="stat-info">
+                            <h3>New Inquiries</h3>
+                            <p class="stat-number" id="inquiryCount">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <h3>Pending Reviews</h3>
+                            <p class="stat-number" id="dashboardPendingReviews">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌟</div>
+                        <h3>Total Services</h3>
+                        <p class="stat-number" id="totalServices">6</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <h3>Total Visitors</h3>
+                        <p class="stat-number">1,234</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <h3>Revenue (This Month)</h3>
+                        <p class="stat-number">₹45,000</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">📧</span>
+                            <div class="activity-details">
+                                <p class="activity-text">New inquiry received</p>
+                                <p class="activity-time">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">⭐</span>
+                            <div class="activity-details">
+                                <p class="activity-text">Service booking completed</p>
+                                <p class="activity-time">5 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">👤</span>
+                            <div class="activity-details">
+                                <p class="activity-text">New visitor from Mumbai</p>
+                                <p class="activity-time">1 day ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inquiries Section -->
+            <section id="inquiries-section" class="content-section">
+                <div class="section-header">
+                    <h2>Contact Inquiries</h2>
+                    <button class="btn-secondary" onclick="clearInquiries()">Clear All</button>
+                </div>
+
+                <div id="inquiriesList" class="inquiries-list">
+                    <div class="empty-state">
+                        <span class="empty-icon">📭</span>
+                        <p>No inquiries yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Customer Reviews</h2>
+                    <button class="btn-secondary" onclick="clearAllReviews()">Clear All</button>
+                </div>
+
+                <div class="reviews-tabs">
+                    <button class="tab-btn active" onclick="switchReviewTab('pending')">Pending Approval (<span id="pendingCount">0</span>)</button>
+                    <button class="tab-btn" onclick="switchReviewTab('approved')">Approved (<span id="approvedCount">0</span>)</button>
+                </div>
+
+                <div id="reviewsList" class="reviews-admin-list">
+                    <!-- Reviews will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Services</h2>
+                    <button class="btn-primary" onclick="openAddServiceModal()">+ Add Service</button>
+                </div>
+
+                <div class="services-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Service Name</th>
+                                <th>Description</th>
+                                <th>Duration</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="servicesTableBody">
+                            <!-- Services will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Content Editor Section -->
+            <section id="content-section" class="content-section">
+                <h2>Edit Website Content</h2>
+                
+                <div class="settings-card">
+                    <h3>Hero Section</h3>
+                    <form class="settings-form" id="heroForm">
+                        <div class="form-group">
+                            <label>Main Title</label>
+                            <input type="text" id="heroTitle" placeholder="AstroVedi">
+                        </div>
+                        <div class="form-group">
+                            <label>Tagline</label>
+                            <input type="text" id="heroTagline" placeholder="Unlock the Wisdom of the Stars">
+                        </div>
+                        <div class="form-group">
+                            <label>Subtitle</label>
+                            <input type="text" id="heroSubtitle" placeholder="Professional Astrology Guidance...">
+                        </div>
+                        <button type="button" class="btn-primary" onclick="saveHeroContent()">Save Hero Content</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>About Section</h3>
+                    <form class="settings-form" id="aboutForm">
+                        <div class="form-group">
+                            <label>About Heading</label>
+                            <input type="text" id="aboutHeading" placeholder="About the Astrologer">
+                        </div>
+                        <div class="form-group">
+                            <label>Biography (Paragraph 1)</label>
+                            <textarea id="aboutBio1" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Biography (Paragraph 2)</label>
+                            <textarea id="aboutBio2" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Qualifications (comma separated)</label>
+                            <textarea id="aboutQualifications" rows="3" placeholder="Certified Vedic Astrologer, Advanced Diploma..."></textarea>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="saveAboutContent()">Save About Content</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Contact Information</h3>
+                    <form class="settings-form" id="contactForm">
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="email" id="contactEmail" placeholder="info@astrovedi.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Facebook URL</label>
+                            <input type="url" id="facebookUrl" placeholder="https://facebook.com/astrovedi">
+                        </div>
+                        <div class="form-group">
+                            <label>Instagram URL</label>
+                            <input type="url" id="instagramUrl" placeholder="https://instagram.com/astrovedi">
+                        </div>
+                        <div class="form-group">
+                            <label>Twitter URL</label>
+                            <input type="url" id="twitterUrl" placeholder="https://twitter.com/astrovedi">
+                        </div>
+                        <div class="form-group">
+                            <label>YouTube URL</label>
+                            <input type="url" id="youtubeUrl" placeholder="https://youtube.com/astrovedi">
+                        </div>
+                        <button type="button" class="btn-primary" onclick="saveContactContent()">Save Contact Info</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <h2>Settings</h2>
+                
+                <div class="settings-card">
+                    <h3>Website Information</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Website Name</label>
+                            <input type="text" value="AstroVedi" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="email" value="info@astrovedi.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <button type="button" class="btn-primary" onclick="alert('Settings saved!')">Save Changes</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Change Password</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password">
+                        </div>
+                        <button type="button" class="btn-primary" onclick="alert('Password changed!')">Update Password</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Service Edit Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Service</h2>
+                <button class="modal-close" onclick="closeServiceModal()">&times;</button>
+            </div>
+            <form id="serviceForm" class="modal-form">
+                <input type="hidden" id="serviceIndex">
+                
+                <div class="form-group">
+                    <label>Service Icon (emoji)</label>
+                    <input type="text" id="serviceIcon" placeholder="🌟" maxlength="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Name</label>
+                    <input type="text" id="serviceName" placeholder="Birth Chart Reading" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="serviceDescription" rows="3" placeholder="Comprehensive analysis..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Duration (minutes)</label>
+                    <input type="number" id="serviceDuration" placeholder="90" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="servicePrice" placeholder="499" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeServiceModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
